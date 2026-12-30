@@ -272,6 +272,12 @@ public class PlayerActivity extends Activity {
                 toggleBar();
             }
         });
+        remote = new Remote(new Remote.Say() {
+            @Override
+            public void show(String text) {
+                info.setText(text);
+            }
+        });
         panel = new ChannelPanel(this, root, new ChannelPanel.Pick() {
             @Override
             public void onPick(String url, String name) {
@@ -784,10 +790,12 @@ public class PlayerActivity extends Activity {
 
     private boolean pipRequested = false;
     private ChannelPanel panel;
+    private Remote remote;
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         if (panel != null && panel.handleKey(e)) return true;
+        if (remote != null && remote.handle(e)) return true;
         return super.dispatchKeyEvent(e);
     }
 

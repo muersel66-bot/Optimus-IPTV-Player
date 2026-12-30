@@ -405,3 +405,19 @@ Canlı görünümdeki **Küçük Ekran** düğmesi, seçili canlı kanalı doğr
 
 ## Canlı Yayını Küçük Ekranda Başlat (v4.68)
 Ayarlar > **Canlı Yayını Küçük Ekranda Başlat** (varsayılan kapalı). Açıkken canlı kanal seçince yayın tam ekran yerine sağ üstteki küçük ekranda başlar; VLC/ExoPlayer seçili olsa bile uygulama içi oynatıcı kullanılır. ⤢ veya Küçük Ekran düğmesi tam ekrana alır. Film ve dizilerde etkisi yoktur.
+
+## TV Kumandasıyla Kanal Atlama (v4.69)
+Canlı yayında kumanda ile kanal değiştirme artık tüm oynatıcılarda aynı:
+- **Web oynatıcı:** Yukarı/aşağı, CH+/CH-, Sayfa yukarı/aşağı, rakam tuşları (kanal numarası), TAMAM ile hemen git (zaten vardı).
+- **VLC:** Yukarı/aşağı ve CH+/CH- (vardı); yeni: **rakam tuşlarıyla kanal numarası** (1-4 hane, 1,6 sn sonra veya TAMAM ile açılır) ve **Son kanal** tuşu (önceki kanala dön).
+- **ExoPlayer:** yeni: yukarı/aşağı (kontrol çubuğu kapalıyken) ve CH+/CH- ile kanal atlama, rakam tuşları, Son kanal tuşu.
+- Sol tuş kanal listesini açar (v4.60). Film/dizide rakam ve kanal tuşları normal çalışır.
+- `Remote.java` eklendi.
+
+## IPTV Oynatma Stili (v4.70)
+Ayarlar > **IPTV Oynatma Stili** (ve tam ekranda ⚙ Pro > Oynatma stili) ile tam ekran oynatıcının görünümü seçilir:
+- **Otomatik** (varsayılan): film/dizide sinema, canlı yayında klasik.
+- **Klasik:** tüm düğmeler.
+- **Sinema:** büyük oynat düğmesi, kalın ilerleme çubuğu, geçen/kalan süre; canlı yayında da.
+- **Minimal:** yalnızca önceki / oynat / sonraki, ilerleme çubuğu, ses kapatma ve ⚙ Pro; saat, ses çubuğu ve metin düğmeleri gizli.
+Stil web oynatıcıda geçerlidir; VLC/ExoPlayer kendi ekranını kullanır.

@@ -36,6 +36,7 @@ public class ExoActivity extends Activity {
     private boolean fellBack = false;
     private boolean pipRequested = false;
     private ChannelPanel panel;
+    private Remote remote;
     private float lastFps = 0f;
 
     @Override
@@ -63,6 +64,15 @@ public class ExoActivity extends Activity {
         title.setShadowLayer(4, 0, 0, Color.BLACK);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
         root.addView(title, lp);
+        remote = new Remote(new Remote.Say() {
+            @Override
+            public void show(String text) {
+                if (title != null) {
+                    title.setText(text);
+                    title.setVisibility(View.VISIBLE);
+                }
+            }
+        });
         panel = new ChannelPanel(this, root, new ChannelPanel.Pick() {
             @Override
             public void onPick(String url, String name) {
@@ -151,6 +161,19 @@ public class ExoActivity extends Activity {
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         if (panel != null && panel.handleKey(e)) return true;
+        if (remote != null && remote.handle(e)) return true;
+        if (remote != null && ChannelPanel.available() && e.getAction() == KeyEvent.ACTION_DOWN) {
+            int kc = e.getKeyCode();
+            boolean ctl = view != null && view.isControllerFullyVisible();
+            if (kc == KeyEvent.KEYCODE_CHANNEL_UP || (kc == KeyEvent.KEYCODE_DPAD_UP && !ctl)) {
+                remote.zap(-1);
+                return true;
+            }
+            if (kc == KeyEvent.KEYCODE_CHANNEL_DOWN || (kc == KeyEvent.KEYCODE_DPAD_DOWN && !ctl)) {
+                remote.zap(1);
+                return true;
+            }
+        }
         // Geri tuşu kapatır; diğer tuşları (yön, TAMAM, ses, oynat/duraklat) PlayerView işler.
         if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {
             if (e.getAction() == KeyEvent.ACTION_UP) {

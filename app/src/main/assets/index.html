@@ -684,6 +684,13 @@ body.fsp.cine .stage > #fsNx:not([hidden]) { display: block; position: absolute;
 #fsNx button:first-child { background: #ff2f7e; }
 #fsNx button:focus { outline: 0; box-shadow: 0 0 0 3px #19e3ff; }
 
+/* minimal oynatma stili: yalnızca temel kontroller */
+body.fsp.pmin .fsrow .fsb.txt:not(#fsPro), body.fsp.pmin #fsVol, body.fsp.pmin #fsClock, body.fsp.pmin .fsgrow { display: none !important; }
+body.fsp.pmin #fsTop { background: transparent; }
+body.fsp.pmin .fsbot { background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+body.fsp.pmin .fsrow { justify-content: center; }
+body.fsp.pmin #fsSeek { height: 4px; }
+
 /* ---------- sağ üstte yüzen mini oynatıcı ---------- */
 #miniBar { display: none; }
 body.mini .stage { position: fixed; top: 12px; right: 12px; left: auto; bottom: auto; width: min(360px, 46vw); height: auto; max-height: none; aspect-ratio: 16 / 9; z-index: 900; margin: 0; border: 2px solid rgba(25,227,255,.7); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.65); background: #000; overflow: hidden; cursor: pointer; }
@@ -2435,7 +2442,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
   setInterval(tickDl, 2000);
 
   /* ---------- ayarlar: kategoriler, gizli, güncelleme, destek ---------- */
-  var APP_VERSION = "4.68";
+  var APP_VERSION = "4.70";
   var hiddenCats = {}, unlocked = false, mTab = "home", mSec = "live", mMsg = "";
   try { hiddenCats = JSON.parse(store("sinyal.hidden") || "{}") || {}; } catch (e) { hiddenCats = {}; }
   function hKey(kind, g) { return kind + "|" + g; }
@@ -3320,8 +3327,12 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
   function autoNext() { return store("sinyal.autonext") !== "0"; }
   function nxHide() { clearInterval(nxT); nxT = 0; $("fsNx").hidden = true; }
   function nxGo() { nxHide(); var n = nextEp(); if (n) { play(n.id); fsSync(); fsShow(); } }
+  function pStyle() { var v = store("sinyal.pstyle"); return v === "classic" || v === "cine" || v === "min" ? v : "auto"; }
+  var PSTYLES = [["auto", "Otomatik (film/dizi sinema)"], ["classic", "Klasik"], ["cine", "Sinema (canlı dahil)"], ["min", "Minimal"]];
   function cineSync() {
-    var on = fsIsOpen() && !isLive() && !!channels[current]; document.body.classList.toggle("cine", on);
+    var ps = pStyle(), open = fsIsOpen() && !!channels[current];
+    document.body.classList.toggle("pmin", open && ps === "min");
+    var on = open && (ps === "cine" || (ps === "auto" && !isLive())); document.body.classList.toggle("cine", on);
     document.body.classList.toggle("paused", on && video.paused);
     if (!on) { nxHide(); return; }
     var d = video.duration, t = video.currentTime || 0;
@@ -3837,6 +3848,8 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
       function row(items, cur, fn) { var r = el("div", "row"); items.forEach(function (o) { r.appendChild(btn((String(o[0]) === String(cur) ? "✓ " : "") + o[1], function () { fn(o[0]); sdRender(); }, String(o[0]) !== String(cur))); }); b.appendChild(r); }
       sect("Oynatma hızı");
       row(SPEEDS.map(function (v) { return [v, v + "×"]; }), video.playbackRate, function (v) { video.playbackRate = +v; $("speed").value = String(v); });
+      sect("Oynatma stili");
+      row(PSTYLES, pStyle(), function (v) { store("sinyal.pstyle", v); cineSync(); });
       sect("Sonraki bölümü otomatik oynat");
       row([["1", "Açık"], ["0", "Kapalı"]], autoNext() ? "1" : "0", function (v) { store("sinyal.autonext", v); });
       var lv = levelsOf();
@@ -4699,6 +4712,12 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
       ["trash", "Film Geçmişini Temizle", function () { clearHist("movie", "Film Geçmişini Temizle"); }],
       ["trash", "Dizi Geçmişini Temizle", function () { clearHist("series", "Dizi Geçmişini Temizle"); }],
       ["sort", "Canlı Kanal Sıralama", function () { sdOpen("Canlı Kanal Sıralama", function (b) { sdChoices(b, [["default", "Liste sırası"], ["az", "A → Z"], ["za", "Z → A"]], store("sinyal.sort") || "default", function (v) { store("sinyal.sort", v === "default" ? null : v); applyFilter(); }); }); }],
+      ["tv", "IPTV Oynatma Stili", function () {
+        sdOpen("IPTV Oynatma Stili", function (b) {
+          sdChoices(b, PSTYLES, pStyle(), function (v) { store("sinyal.pstyle", v); cineSync(); });
+          b.appendChild(el("p", "hint", "Tam ekran oynatıcının görünümü. Otomatik: film ve dizide sinema, canlı yayında klasik. Klasik: tüm düğmeler. Sinema: büyük oynat düğmesi, kalın ilerleme çubuğu (canlı yayında da). Minimal: yalnızca önceki / oynat / sonraki, ilerleme ve ses kapatma."));
+        });
+      }],
       ["tv", "Canlı Yayını Küçük Ekranda Başlat", function () {
         sdOpen("Canlı Yayını Küçük Ekranda Başlat", function (b) {
           sdChoices(b, [["0", "Kapalı"], ["1", "Açık"]], store("sinyal.livemini") === "1" ? "1" : "0", function (v) { store("sinyal.livemini", v); });
