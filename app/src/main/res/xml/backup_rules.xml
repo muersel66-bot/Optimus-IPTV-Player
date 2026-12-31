@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google yedeklemesi: yalnızca OPTİMUS ayarları ve kayıtlı sunucular (optimus_kv). Önbellek ve WebView verisi yedeklenmez. -->
+<full-backup-content>
+    <include domain="sharedpref" path="optimus_kv.xml" />
+</full-backup-content>

@@ -421,3 +421,36 @@ Ayarlar > **IPTV Oynatma Stili** (ve tam ekranda ⚙ Pro > Oynatma stili) ile ta
 - **Sinema:** büyük oynat düğmesi, kalın ilerleme çubuğu, geçen/kalan süre; canlı yayında da.
 - **Minimal:** yalnızca önceki / oynat / sonraki, ilerleme çubuğu, ses kapatma ve ⚙ Pro; saat, ses çubuğu ve metin düğmeleri gizli.
 Stil web oynatıcıda geçerlidir; VLC/ExoPlayer kendi ekranını kullanır.
+
+## Sunucuları Kayıt Altına Al (v4.71)
+Sunucu listesi üç katmanda korunur:
+1. **Uygulama içi kayıt** (v4.x): sunucular ve M3U bağlantıları her değişiklikte cihazdaki `optimus_kv` kaydına da yazılır (WebView verisi silinse bile geri gelir).
+2. **Dosyaya kaydet / dosyadan yükle** (yeni): Ayarlar > *Sunucu Seç* penceresinde **💾 Sunucuları kaydet** ve **📂 Dosyadan yükle**. Android 10+ cihazlarda dosya `İndirilenler/OPTIMUS/optimus-sunucular.json` olarak yazılır (eskisi üzerine yazılır); tarayıcıda dosya indirilir. Yeni cihazda/kurulumda "Dosyadan yükle" ile geri alınır; aynı sunucu iki kez eklenmez.
+3. **Google yedeklemesi** (yeni): `allowBackup` açıldı; yalnızca `optimus_kv` (sunucular, bağlantılar, favoriler, ayarlar) yedeklenir (`res/xml/backup_rules.xml`, `data_extraction_rules.xml`). Uygulamayı silip yeniden kurunca veya yeni telefona geçince Google hesabından otomatik gelir (cihazda Google yedeklemesi açıksa).
+Not: Dosyada kullanıcı adı/şifre düz metin olarak durur; dosyayı kimseyle paylaşmayın.
+
+## Hata Düzeltmesi: Sunucular Kayboluyordu (v4.72)
+Neden: Xtream sunucusu ve M3U bağlantısı yalnızca giriş/indirme **başarılı olduktan sonra** kaydediliyordu. Giriş reddedilir, sunucu yavaş kalır veya bağlantı kopar ise yazılan sunucu hiç kaydedilmiyordu. Ayrıca aynı sunucu+kullanıcı için şifre değiştirilince eski şifre kalıyordu.
+Düzeltme:
+- Sunucu / M3U bağlantısı artık **Yükle'ye basıldığı anda** kaydedilir; başarısız olsa da listede kalır.
+- Aynı sunucu+kullanıcı için şifre **güncellenir** (çoğaltılmaz).
+- Açılışta, o an aktif olan Xtream sunucusu ve M3U bağlantısı kayıtlı listede yoksa eklenir.
+- Sunucu listesi her değişiklikte bir önceki sürümüyle birlikte tutulur; Ayarlar > Eklenen Sunucular'da **↶ Önceki sunucu listesini geri yükle** düğmesi çıkar (yanlışlıkla silme için).
+
+## Kanal Ön İzleyici (v4.73)
+Ayarlar > **Kanal Ön İzleyici** (varsayılan kapalı). Açıkken kanal listesinde bir canlı kanalın üzerine gelince (fare ~1 sn) veya TV'de kanalda ~1,3 sn bekleyince sağ üst köşede küçük, **sessiz** bir ön izleme açılır; tıklama/TAMAM kanalı normal açar ve ön izleme kapanır. Film/dizi ve izlenen kanal için ön izleme yoktur; tam ekranda/mini ekranda çalışmaz.
+- Uyarı: ön izleme sunucuya ikinci bir bağlantı açar. Hesabınız tek eşzamanlı bağlantıya izin veriyorsa izlediğiniz yayın kesilebilir.
+- Web oynatıcıyla çalışır (VLC/ExoPlayer seçili olsa bile önizleme uygulama içinde görünür); tarayıcının çözemediği biçimlerde "Ön izleme açılamadı" yazar.
+
+## 5 Arka Plan Teması (v4.74)
+Ayarlar > **Arka Plan Teması**: Gece (varsayılan), **Okyanus**, **Gün Batımı**, **Orman**, **Amoled Siyah**, **Galaksi**. Seçim hemen uygulanır, hatırlanır ve cihazdaki kalıcı kayda da yazılır. Tema ana ekranı ve oynatıcı ekranını kapsar.
+
+## v4.75 — Düzenli kategoriler, akıcı kanallar
+- Kategori kutusunda ülke/dil ön ekine göre filtre çipleri (TR, DE, EN…; "TR | Spor", "[DE] Film", "EN: News" biçimleri). Çip seçilince kartlarda ön ek temizlenir.
+- Kanal listesi otomatik sonsuz kaydırma: sona yaklaşınca yeni satırlar eklenir ("Daha fazla göster" düğmesi yedek).
+- `content-visibility: auto` ile uzun listelerde daha az takılma.
+
+## v4.76 — ±10 sn atlama
+- Film/dizi (süresi olan yayın) oynatırken küçük ekranda ve normal görünümde sol üstte "⟲ 10" / "10 ⟳" düğmeleri; canlı yayında ve tam ekranda gizli (tam ekranda zaten alt çubukta var).
+- Zaten vardı: tam ekran çubuğu, çift dokunma (sol/sağ üçte bir), ←/→, J/L, kumandada ileri/geri sarma.
+- ExoPlayer ekranında ileri/geri sarma adımı 10 sn yapıldı (varsayılan 5/15 sn idi). VLC ekranında 10 sn düğmeleri zaten vardı.

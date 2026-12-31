@@ -84,7 +84,7 @@ public class ExoActivity extends Activity {
 
         DefaultRenderersFactory rf = new DefaultRenderersFactory(this)
                 .setEnableDecoderFallback(true);
-        player = new ExoPlayer.Builder(this, rf).build();
+        player = new ExoPlayer.Builder(this, rf).setSeekBackIncrementMs(10000).setSeekForwardIncrementMs(10000).build();
         player.addListener(new Player.Listener() {
             @Override
             public void onTracksChanged(androidx.media3.common.Tracks tracks) {

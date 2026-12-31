@@ -6,13 +6,17 @@ import android.app.DownloadManager;
 import android.app.UiModeManager;
 import android.content.res.Configuration;
 import android.content.ActivityNotFoundException;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.os.Environment;
 import android.os.StatFs;
 import android.view.KeyEvent;
@@ -34,6 +38,8 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -729,6 +735,51 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void setChannels(String json, String currentUrl) {
             ChannelPanel.set(json, currentUrl);
+        }
+
+        /** Yedek dosyasını kaydeder (Android 10+: İndirilenler/OPTIMUS, eski sürümler: uygulama klasörü). Konumu döndürür, olmadıysa boş. */
+        @JavascriptInterface
+        public String saveFile(String name, String text) {
+            try {
+                byte[] data = (text == null ? "" : text).getBytes("UTF-8");
+                String safe = name == null ? "optimus-yedek.json" : name.replaceAll("[^A-Za-z0-9._-]", "_");
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentResolver cr = getContentResolver();
+                    Uri col = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
+                    try {
+                        cr.delete(col, MediaStore.Downloads.DISPLAY_NAME + "=? AND " + MediaStore.Downloads.RELATIVE_PATH + " LIKE ?",
+                                new String[]{safe, "Download/OPTIMUS%"});
+                    } catch (Throwable ignore) {
+                        // eski kayıt silinemedi
+                    }
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.Downloads.DISPLAY_NAME, safe);
+                    v.put(MediaStore.Downloads.MIME_TYPE, "application/json");
+                    v.put(MediaStore.Downloads.RELATIVE_PATH, "Download/OPTIMUS");
+                    Uri u = cr.insert(col, v);
+                    if (u == null) return "";
+                    OutputStream os = cr.openOutputStream(u);
+                    if (os == null) return "";
+                    try {
+                        os.write(data);
+                    } finally {
+                        os.close();
+                    }
+                    return "İndirilenler/OPTIMUS/" + safe;
+                }
+                File dir = new File(getExternalFilesDir(null), "yedek");
+                if (!dir.exists() && !dir.mkdirs()) return "";
+                File f = new File(dir, safe);
+                FileOutputStream fo = new FileOutputStream(f);
+                try {
+                    fo.write(data);
+                } finally {
+                    fo.close();
+                }
+                return f.getAbsolutePath();
+            } catch (Throwable e) {
+                return "";
+            }
         }
 
         @JavascriptInterface
