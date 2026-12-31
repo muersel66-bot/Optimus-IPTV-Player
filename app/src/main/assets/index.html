@@ -542,6 +542,15 @@ body.vodgrid .lmid .ch:focus { box-shadow: 0 0 0 4px #ffe033; transform: scale(1
 .fsb[hidden] { display: none; }
 .fslist { display: none; }
 body.fsp .stage > #fsList:not([hidden]) { display: flex; flex-direction: column; position: absolute; left: 0; top: 0; bottom: 0; width: min(390px, 44vw); z-index: 6; background: rgba(12,8,36,.92); color: #fff; box-shadow: 4px 0 24px rgba(0,0,0,.5); }
+body.fsp.lbot .stage > #fsList:not([hidden]) { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: min(190px, 34vh); box-shadow: 0 -4px 24px rgba(0,0,0,.5); }
+body.lbot #fsList .fslh { padding: 6px 14px; font-size: 15px; }
+body.lbot #fsListUl { display: flex; flex-direction: row; gap: 8px; overflow-x: auto; overflow-y: hidden; align-items: stretch; padding: 8px 10px; }
+body.lbot #fsListUl li { flex: 0 0 auto; display: flex; }
+body.lbot .fsl-row { flex-direction: column; justify-content: center; text-align: center; width: 168px; min-height: 0; height: 100%; padding: 8px; gap: 4px; font-size: 14px; }
+body.lbot .fsl-row .fn { display: none; }
+body.lbot .fsl-row .ft { min-width: 0; width: 100%; }
+body.lbot .fsl-row .ft b, body.lbot .fsl-row .ft small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.lbot .fsl-more { height: 100%; min-width: 110px; }
 .fslh { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; font: 700 18px var(--font-display); border-bottom: 1px solid rgba(255,255,255,.15); }
 #fsListUl { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1; }
 #fsListUl li { margin: 0; }
@@ -713,6 +722,22 @@ body.fsp.cine .stage > #fsNx:not([hidden]) { display: block; position: absolute;
 
 /* minimal oynatma stili: yalnızca temel kontroller */
 body.fsp.pmin .fsrow .fsb.txt:not(#fsPro), body.fsp.pmin #fsVol, body.fsp.pmin #fsClock, body.fsp.pmin .fsgrow { display: none !important; }
+/* ---- Neon (havalı) oynatıcı stili ---- */
+#amb { display: none; }
+body.fsp.pneon #amb { display: block; position: absolute; left: -10%; top: -10%; width: 120%; height: 120%; filter: blur(46px) saturate(1.8) brightness(1.15); opacity: .75; z-index: 0; pointer-events: none; transition: opacity .6s; }
+body.fsp.pneon .stage video { position: relative; z-index: 1; background: transparent; }
+body.fsp.pneon .stage { background: #05030f; }
+body.fsp.pneon #fsTop { background: none; padding: 16px 26px 0; }
+body.fsp.pneon #fsTop .fst { background: rgba(14,10,40,.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 8px 18px; flex: 0 1 auto; max-width: 62vw; box-shadow: 0 0 22px rgba(25,227,255,.22); }
+body.fsp.pneon .fst b { background: linear-gradient(90deg, #19e3ff, #ff4fd8 70%, #ffe033); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; letter-spacing: .3px; }
+body.fsp.pneon #fsTop .fsgrow, body.fsp.pneon #fsTop > span { margin-left: auto; }
+body.fsp.pneon .fsbot { left: 3vw; right: 3vw; bottom: 3vh; padding: 12px 22px 14px; border-radius: 26px; background: rgba(12,8,36,.62); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 10px 40px rgba(0,0,0,.55), 0 0 34px rgba(255,79,216,.22), inset 0 0 0 1px rgba(25,227,255,.12); }
+body.fsp.pneon #fsSeek { height: 8px; accent-color: #ff4fd8; filter: drop-shadow(0 0 6px rgba(25,227,255,.8)); }
+body.fsp.pneon .fsb { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); transition: transform .15s, box-shadow .15s, background .15s; }
+body.fsp.pneon .fsb:hover, body.fsp.pneon .fsb:focus { transform: scale(1.1); background: rgba(25,227,255,.25); box-shadow: 0 0 18px rgba(25,227,255,.75); outline: 0; }
+body.fsp.pneon .fsb.big { width: 64px; height: 64px; background: linear-gradient(135deg, #19e3ff, #8a2be2 55%, #ff4fd8); border: 0; box-shadow: 0 0 26px rgba(255,79,216,.6); }
+@media (prefers-reduced-motion: no-preference) { body.fsp.pneon .fsbot { animation: neonPulse 5s ease-in-out infinite; } }
+@keyframes neonPulse { 0%, 100% { box-shadow: 0 10px 40px rgba(0,0,0,.55), 0 0 30px rgba(25,227,255,.22), inset 0 0 0 1px rgba(25,227,255,.12); } 50% { box-shadow: 0 10px 40px rgba(0,0,0,.55), 0 0 44px rgba(255,79,216,.38), inset 0 0 0 1px rgba(255,79,216,.2); } }
 body.fsp.pmin #fsTop { background: transparent; }
 body.fsp.pmin .fsbot { background: linear-gradient(transparent, rgba(0,0,0,.55)); }
 body.fsp.pmin .fsrow { justify-content: center; }
@@ -1034,7 +1059,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
 
   <section class="col player" aria-label="Oynatıcı">
     <div class="stage" id="stage">
-      <video id="video" controls playsinline autoplay></video>
+      <canvas id="amb" aria-hidden="true" width="64" height="36"></canvas><video id="video" controls playsinline autoplay></video>
       <div class="badge" id="badge" hidden><i></i>Canlı</div>
       <div class="status" id="status"></div>
       <div id="skRow" hidden><button type="button" id="skB" aria-label="10 sn geri" title="10 sn geri">⟲ 10</button><button type="button" id="skF" aria-label="10 sn ileri" title="10 sn ileri">10 ⟳</button></div><div id="miniBar"><button type="button" id="miniMax" aria-label="Tam ekran" title="Tam ekran">⤢</button><button type="button" id="miniX" aria-label="Mini oynatıcıyı kapat" title="Kapat">✕</button></div><button type="button" id="fsBig" aria-label="Oynat / duraklat"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button><div id="fsNx" hidden><small>Sonraki bölüm</small><b id="fsNxT"></b><div class="nxr"><button type="button" id="fsNxGo">▶ Şimdi izle</button><button type="button" id="fsNxNo">Vazgeç</button></div></div><button type="button" id="fsSkip" hidden>İntroyu Atla ›</button><pre id="fsStats" hidden></pre><div id="fsToast" hidden></div>
@@ -1194,7 +1219,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
     "#EXTINF:-1 group-title=\"Test\",Apple BipBop (test)\nhttps://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8\n";
 
   /* Sunucu / liste bilgileri Android'de ayrıca yerel (SharedPreferences) belleğe de yazılır; WebView verisi silinse bile geri yüklenir. */
-  var PERSIST = { "sinyal.bg": 1, "sinyal.servers.prev": 1, "sinyal.vrr": 1, "sinyal.servers": 1, "sinyal.links": 1, "sinyal.xtream": 1, "sinyal.srctype": 1, "sinyal.src": 1, "sinyal.exp": 1, "sinyal.favs": 1, "sinyal.hidden": 1 };
+  var PERSIST = { "sinyal.rcaxis": 1, "sinyal.bg": 1, "sinyal.servers.prev": 1, "sinyal.vrr": 1, "sinyal.servers": 1, "sinyal.links": 1, "sinyal.xtream": 1, "sinyal.srctype": 1, "sinyal.src": 1, "sinyal.exp": 1, "sinyal.favs": 1, "sinyal.hidden": 1 };
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
     if (PERSIST[k] && window.Native && Native.saveKV) { try { Native.saveKV(k, v === null ? "" : String(v)); } catch (e) {} }
@@ -1275,11 +1300,12 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
     channels.forEach(function (c) { if (c.kind === sec && !isHidden(c) && !seen[c.group]) { seen[c.group] = 1; names.push(c.group); } });
     names.sort(function (a, b) { return a.localeCompare(b, "tr"); });
     var has4k = sec !== "dl" && channels.some(function (c) { return c.kind === sec && !isHidden(c) && is4k(c); });
-    var tabs = sec === "dl" ? [] : ["Tümü", "★ Favoriler", "🕘 Geçmiş"].concat(has4k ? [K4] : [], names), box = $("tabs");
     var vis = channels.filter(function (c) { return c.kind === sec && !isHidden(c); }), cnt = {};
+    var gen = sec === "dl" ? [] : genreCounts(vis), genN = {}; gen.forEach(function (x) { genN[x[0]] = x[1]; });
+    var tabs = sec === "dl" ? [] : ["Tümü", "★ Favoriler", "🕘 Geçmiş"].concat(has4k ? [K4] : [], gen.map(function (x) { return x[0]; }), names), box = $("tabs");
     vis.forEach(function (c) { cnt[c.group] = (cnt[c.group] || 0) + 1; });
     function cntOf(t) {
-      return t === "Tümü" ? vis.length : t === "★ Favoriler" ? vis.filter(function (c) { return favs[c.url]; }).length : t === "🕘 Geçmiş" ? vis.filter(function (c) { return hist.some(function (x) { return x.url === c.url; }); }).length : t === K4 ? vis.filter(is4k).length : (cnt[t] || 0);
+      return t === "Tümü" ? vis.length : t === "★ Favoriler" ? vis.filter(function (c) { return favs[c.url]; }).length : t === "🕘 Geçmiş" ? vis.filter(function (c) { return hist.some(function (x) { return x.url === c.url; }); }).length : t === K4 ? vis.filter(is4k).length : genN[t] ? genN[t] : (cnt[t] || 0);
     }
     box.textContent = "";
     tabs.forEach(function (t) {
@@ -1512,6 +1538,28 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
   }
   function isSurround(c) { return fmtTags(c).some(function (f) { return f[2] === "ka"; }); }
   function isHdr(c) { return /(^|[^a-z0-9])(hdr10\+?|hdr|dolby[.\s-]?vision|dv|hlg)([^a-z0-9]|$)|hdr10\+/i.test(c.name + " " + c.group); }
+  /* Canlı yayın türü kategorileri: ad + grup adından anahtar kelimeyle otomatik sınıflandırma */
+  var GENRES = [
+    ["⚽ Spor", /(sport|spor\b|futbol|football|soccer|bein|eurosport|\bnba\b|\bnfl\b|\bufc\b|dazn|lig ?tv|golf|tenis|tennis|motorsport|formula ?1|\bf1\b|basket|voleybol|boks)/],
+    ["📰 Haber", /(haber|news|\bcnn|\bbbc|\bntv\b|cnbc|euronews|al ?jazeera|bloomberg|tgrt|halk ?tv|s[oö]zc[uü]|tv ?100|haberturk|habert[uü]rk|\bnws\b|ekonomi|business)/],
+    ["🎬 Film & Dizi", /(sinema|cinema|movie|\bfilm|\bhbo|\bcine|kino|dizi|series|drama|showtime|starz|yeşilçam|yesilcam)/],
+    ["🎵 Müzik", /(music|m[uü]zik|\bmtv\b|kral ?(tv|pop)|power ?(t[uü]rk|tv)|number ?one|radyo|radio|\bvh1|trace|dream ?t[uü]rk|\bhits?\b|clip)/],
+    ["🧒 Çocuk", /(kids|[cç]ocuk|cartoon|disney|nick(elodeon|\b)|minika|baby|junior|[cç]izgi|boomerang|duck ?tv)/],
+    ["📚 Belgesel", /(belgesel|documentar|discovery|nat ?geo|national ?geographic|history|animal ?planet|viasat|bbc ?earth|\bdoku|science|bilim)/],
+    ["🕌 Dini", /(dini|islam|qur|kur.?an|mekke|makkah|diyanet|religio|semerkand|lalegül|lalegul)/],
+    ["📺 Ulusal", /(ulusal|national|(^|[^a-z0-9])(trt ?1|show ?tv|star ?tv|atv|kanal ?d|tv ?8|kanal ?7|now ?tv|teve ?2|beyaz ?tv)([^a-z0-9]|$))/]
+  ];
+  var GENRE_NAMES = GENRES.map(function (g) { return g[0]; });
+  function genresOf(c) {
+    if (c._g) return c._g; var t = ((c.name || "") + " " + (c.group || "")).toLowerCase(), r = [];
+    GENRES.forEach(function (g) { if (g[1].test(t)) r.push(g[0]); });
+    return (c._g = r);
+  }
+  function isGenre(n) { return GENRE_NAMES.indexOf(n) > -1; }
+  function genreCounts(vis) {
+    if (sec !== "live") return []; var m = {}; vis.forEach(function (c) { genresOf(c).forEach(function (g) { m[g] = (m[g] || 0) + 1; }); });
+    return GENRE_NAMES.filter(function (g) { return m[g]; }).map(function (g) { return [g, m[g]]; });
+  }
   function is4k(c) { return /(^|[^a-z0-9])(4k|uhd|ultra[.\s-]?hd|2160p?|hevc|h[.\s-]?265)([^a-z0-9]|$)/i.test(c.name + " " + c.group); }
   function applyFilter() {
     $("lTitle").textContent = sec === "dl" ? "İndirilenler" : group;
@@ -1528,6 +1576,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
       if (group === "★ Favoriler") { if (!favs[c.url]) return false; }
       else if (group === "🕘 Geçmiş") { if (!hist.some(function (x) { return x.url === c.url; })) return false; }
       else if (group === K4) { if (!is4k(c)) return false; }
+      else if (isGenre(group)) { if (sec !== "live" || genresOf(c).indexOf(group) < 0) return false; }
       else if (group !== "Tümü" && c.group !== group) return false;
       return !q || tr(c.name).indexOf(q) > -1 || tr(c.group).indexOf(q) > -1;
     });
@@ -1773,12 +1822,17 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
   function engine() {
     if (!(window.Native && Native.hasVlc)) return "web";
     if (miniOn()) return "web"; /* mini ekran her zaman uygulama içi oynatıcıyla çalışır */
-    var e = store("sinyal.engine"); if (e === "exo" && Native.hasExo && Native.hasExo()) return "exo"; return e === "web" || e === "mx" || e === "mpv" ? e : "vlc";
+    var e = store("sinyal.engine"); if (e === "exo" && Native.hasExo && Native.hasExo()) return "exo"; return e === "web" || e === "mx" || e === "mpv" || e === "xp" || e === "gp" || e === "vp" || e === "bs" || e === "xm" ? e : "vlc";
   }
   function vlcOn() { return engine() === "vlc"; }
   function mxOn() { return engine() === "mx"; }
   function mpvOn() { return engine() === "mpv"; }
-  function extName() { return mxOn() ? "MX Player" : mpvOn() ? "mpv" : "VLC"; }
+  function xpOn() { return engine() === "xp"; }
+  function gpOn() { return engine() === "gp"; }
+  function vpOn() { return engine() === "vp"; }
+  function bsOn() { return engine() === "bs"; }
+  function xmOn() { return engine() === "xm"; }
+  function extName() { return xmOn() ? "XMTV Player" : bsOn() ? "BSPlayer" : mxOn() ? "MX Player" : mpvOn() ? "mpv" : xpOn() ? "XPlayer" : gpOn() ? "GoodPlayer" : vpOn() ? "VPlayer" : "VLC"; }
   function exoOn() { return engine() === "exo"; }
   function extOn() { return engine() !== "web"; }
   /* VLC / ExoPlayer tam ekranında sol kanal listesi: geçerli listedeki canlı kanalları yerel oynatıcıya gönder */
@@ -1804,7 +1858,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
   };
   function openExternal(url, name) {
     nativeChs(url);
-    if (mxOn()) Native.playMx(url, name); else if (mpvOn() && Native.playMpv) Native.playMpv(url, name); else if (exoOn()) Native.playExo(url, name); else Native.playNative(url, name);
+    if (mxOn()) Native.playMx(url, name); else if (mpvOn() && Native.playMpv) Native.playMpv(url, name); else if (xpOn() && Native.playXp) Native.playXp(url, name); else if (gpOn() && Native.playGp) Native.playGp(url, name); else if (vpOn() && Native.playVp) Native.playVp(url, name); else if (bsOn() && Native.playBs) Native.playBs(url, name); else if (xmOn() && Native.playXm) Native.playXm(url, name); else if (exoOn()) Native.playExo(url, name); else Native.playNative(url, name);
   }
   function liveFmt(url) {
     var f = store("sinyal.livefmt");
@@ -1849,7 +1903,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
       destroyHls(); badge.hidden = true;
       if (k4n) { nativeChs(url); Native.playNative(url, curName()); say(isHdr(channels[current]) ? "HDR yayın VLC ile açıldı." : isSurround(channels[current]) ? "Dolby / DTS yayın VLC ile açıldı." : "4K yayın VLC ile açıldı.", "Tarayıcı oynatıcısı 4K / HEVC / HDR'ı çözemeyebildiği için otomatik VLC seçildi."); return; }
       openExternal(url, curName());
-      if (mxOn() || mpvOn()) say(extName() + "'da açıldı.", "Kanal değiştirmek için " + extName() + "'dan çıkıp bu ekrandan başka bir kanal seçin.");
+      if (mxOn() || mpvOn() || xpOn() || gpOn() || vpOn() || bsOn() || xmOn()) say(extName() + "'da açıldı.", "Kanal değiştirmek için " + extName() + "'dan çıkıp bu ekrandan başka bir kanal seçin.");
       else say("Yerel oynatıcıda açıldı (VLC).", "Dolby Digital, Dolby Digital Plus (E-AC-3) ve DTS sesleri desteklenir. Geri tuşu bu ekrana döndürür.");
     } else startUrl(url, tok);
   }
@@ -2298,7 +2352,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
     if (!local && extOn()) {
       try { video.pause(); } catch (e) {}
       openExternal(src, name);
-      say(mxOn() || mpvOn() ? extName() + "'da açıldı." : "Yerel oynatıcıda açıldı (VLC).", "Her biçim ve ses kodeği desteklenir. Geri tuşu bu ekrana döndürür.");
+      say(mxOn() || mpvOn() || xpOn() || gpOn() || vpOn() || bsOn() || xmOn() ? extName() + "'da açıldı." : "Yerel oynatıcıda açıldı (VLC).", "Her biçim ve ses kodeği desteklenir. Geri tuşu bu ekrana döndürür.");
       return;
     }
     say("Yükleniyor…", name);
@@ -2349,6 +2403,11 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
   }
 
   window.__mpvMissing = function () { say("mpv yüklü değil.", "Play Store açıldı. mpv-android'i kurun veya Motor düğmesiyle VLC'ye geçin."); };
+  window.__xpMissing = function () { say("XPlayer yüklü değil.", "Play Store açıldı. XPlayer'ı kurun veya Motor düğmesiyle VLC'ye geçin."); };
+  window.__gpMissing = function () { say("GoodPlayer yüklü değil.", "Play Store açıldı. GoodPlayer'ı kurun veya Motor düğmesiyle VLC'ye geçin."); };
+  window.__vpMissing = function () { say("VPlayer yüklü değil.", "Play Store arama sayfası açıldı. VPlayer'ı kurun veya Motor düğmesiyle VLC'ye geçin."); };
+  window.__bsMissing = function () { say("BSPlayer yüklü değil.", "Play Store açıldı. BSPlayer'ı kurun veya Motor düğmesiyle VLC'ye geçin."); };
+  window.__xmMissing = function () { say("XMTV Player yüklü değil.", "Cihazda adı XMTV olan bir video oynatıcı bulunamadı. Kurun veya Motor düğmesiyle VLC'ye geçin."); };
   window.__mxMissing = function () { say("MX Player yüklü değil.", "Play Store açıldı. MX Player Pro'yu kurun veya Motor düğmesiyle VLC'ye geçin."); };
   window.__zap = function (d) { step(d); };
   window.__vlcClosed = function () { if (current > -1) say("Yerel oynatıcı kapatıldı.", "Yeniden başlatmak için bir kanala dokunun."); };
@@ -2356,7 +2415,8 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
     var eb = $("engineBtn");
     if (!(window.Native && Native.hasVlc)) { window.__engSync = function () { if (window.__engSyncBtn) window.__engSyncBtn(); }; return; }
     eb.hidden = false;
-    var HX = !!(Native.hasExo && Native.hasExo()), names = { vlc: "VLC", exo: "ExoPlayer", mx: "MX Player", mpv: "mpv", web: "Web" }, HM = !!Native.playMpv, nextE = HX ? { vlc: "exo", exo: "mx", mx: HM ? "mpv" : "web", mpv: "web", web: "vlc" } : { vlc: "mx", mx: HM ? "mpv" : "web", mpv: "web", web: "vlc" };
+    var HX = !!(Native.hasExo && Native.hasExo()), names = { vlc: "VLC", exo: "ExoPlayer", mx: "MX Player", mpv: "mpv", xp: "XPlayer", gp: "GoodPlayer", vp: "VPlayer", bs: "BSPlayer", xm: "XMTV Player", web: "Web" }, HM = !!Native.playMpv, HP = !!Native.playXp, HG = !!Native.playGp, HV = !!Native.playVp, HB = !!Native.playBs, HX2 = !!Native.playXm;
+    var order = ["vlc"].concat(HX ? ["exo"] : [], ["mx"], HM ? ["mpv"] : [], HP ? ["xp"] : [], HG ? ["gp"] : [], HV ? ["vp"] : [], HB ? ["bs"] : [], HX2 ? ["xm"] : [], ["web"]), nextE = {}; order.forEach(function (e, k) { nextE[e] = order[(k + 1) % order.length]; });
     function sync() { eb.textContent = "Motor: " + names[engine()]; if (window.__engSyncBtn) window.__engSyncBtn(); }
     sync(); window.__engSync = sync;
     eb.onclick = function () { store("sinyal.engine", nextE[engine()]); sync(); if (current > -1) play(current); };
@@ -2505,14 +2565,14 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
   setInterval(tickDl, 2000);
 
   /* ---------- ayarlar: kategoriler, gizli, güncelleme, destek ---------- */
-  var APP_VERSION = "4.76";
+  var APP_VERSION = "4.85";
   var hiddenCats = {}, unlocked = false, mTab = "home", mSec = "live", mMsg = "";
   try { hiddenCats = JSON.parse(store("sinyal.hidden") || "{}") || {}; } catch (e) { hiddenCats = {}; }
   function hKey(kind, g) { return kind + "|" + g; }
   function isHidden(c) { return !unlocked && !!hiddenCats[hKey(c.kind, c.group)]; }
   function saveHidden() { store("sinyal.hidden", JSON.stringify(hiddenCats)); }
   function pinSet() { return !!store("sinyal.pin"); }
-  function refreshAll() { if (group !== "Tümü" && group !== "★ Favoriler" && group !== "🕘 Geçmiş" && group !== K4 && !channels.some(function (c) { return c.kind === sec && c.group === group && !isHidden(c); })) group = "Tümü"; buildTabs(); if (seriesOpen) renderList(); else applyFilter(); }
+  function refreshAll() { if (group !== "Tümü" && group !== "★ Favoriler" && group !== "🕘 Geçmiş" && group !== K4 && !(isGenre(group) && sec === "live") && !channels.some(function (c) { return c.kind === sec && c.group === group && !isHidden(c); })) group = "Tümü"; buildTabs(); if (seriesOpen) renderList(); else applyFilter(); }
   function catsOf(kind) {
     var m = {}, order = [];
     channels.forEach(function (c) { if (c.kind === kind) { if (!m[c.group]) { m[c.group] = 0; order.push(c.group); } m[c.group]++; } });
@@ -2723,7 +2783,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
   function wrapT(pm, ms) { return new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error("timeout")); }, ms); pm.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); }); }); }
   function fmtDate(sec) { var d = new Date(sec * 1000); return p2(d.getDate()) + "." + p2(d.getMonth() + 1) + "." + d.getFullYear(); }
   function chipsEl(arr) { var c = el("div", "chips"); arr.forEach(function (t) { c.appendChild(el("span", "chip", t)); }); return c; }
-  function playerName() { return NATIVE ? ({ vlc: "VLC", exo: "ExoPlayer", mx: "MX Player", mpv: "mpv", web: "Web" })[engine()] : "Web"; }
+  function playerName() { return NATIVE ? ({ vlc: "VLC", exo: "ExoPlayer", mx: "MX Player", mpv: "mpv", xp: "XPlayer", gp: "GoodPlayer", vp: "VPlayer", bs: "BSPlayer", xm: "XMTV Player", web: "Web" })[engine()] : "Web"; }
 
   function panelHome(b) {
     b.appendChild(el("p", "", "Kaynak, hesap ve oynatıcı durumunuzun özeti."));
@@ -2988,7 +3048,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
         "Yerel oynatıcıda açıldı (VLC).": "Opened in the native player (VLC).",
         "Dolby Digital, Dolby Digital Plus (E-AC-3) ve DTS sesleri desteklenir. Geri tuşu bu ekrana döndürür.": "Dolby Digital, Dolby Digital Plus (E-AC-3) and DTS audio are supported. The back button returns to this screen.",
         "Her biçim ve ses kodeği desteklenir. Geri tuşu bu ekrana döndürür.": "All formats and audio codecs are supported. The back button returns to this screen.",
-        "MX Player'da açıldı.": "Opened in MX Player.", "mpv'da açıldı.": "Opened in mpv.", "mpv yüklü değil.": "mpv is not installed.", "MX Player yüklü değil.": "MX Player is not installed.",
+        "MX Player'da açıldı.": "Opened in MX Player.", "mpv'da açıldı.": "Opened in mpv.", "mpv yüklü değil.": "mpv is not installed.", "XPlayer'da açıldı.": "Opened in XPlayer.", "XPlayer yüklü değil.": "XPlayer is not installed.", "GoodPlayer'da açıldı.": "Opened in GoodPlayer.", "GoodPlayer yüklü değil.": "GoodPlayer is not installed.", "VPlayer'da açıldı.": "Opened in VPlayer.", "VPlayer yüklü değil.": "VPlayer is not installed.", "BSPlayer'da açıldı.": "Opened in BSPlayer.", "BSPlayer yüklü değil.": "BSPlayer is not installed.", "XMTV Player'da açıldı.": "Opened in XMTV Player.", "XMTV Player yüklü değil.": "XMTV Player is not installed.", "MX Player yüklü değil.": "MX Player is not installed.",
         "Kanal değiştirmek için MX Player'dan çıkıp bu ekrandan başka bir kanal seçin.": "To change channel, leave MX Player and pick another channel here.",
         "Play Store açıldı. MX Player Pro'yu kurun veya Motor düğmesiyle VLC'ye geçin.": "Play Store opened. Install MX Player Pro or switch to VLC with the Engine button.",
         "Yerel oynatıcı kapatıldı.": "Native player closed.", "Yeniden başlatmak için bir kanala dokunun.": "Tap a channel to start again.",
@@ -3100,7 +3160,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
         "Yerel oynatıcıda açıldı (VLC).": "Im nativen Player geöffnet (VLC).",
         "Dolby Digital, Dolby Digital Plus (E-AC-3) ve DTS sesleri desteklenir. Geri tuşu bu ekrana döndürür.": "Dolby Digital, Dolby Digital Plus (E-AC-3) und DTS werden unterstützt. Die Zurück-Taste führt zu diesem Bildschirm.",
         "Her biçim ve ses kodeği desteklenir. Geri tuşu bu ekrana döndürür.": "Alle Formate und Audiocodecs werden unterstützt. Die Zurück-Taste führt zu diesem Bildschirm.",
-        "MX Player'da açıldı.": "In MX Player geöffnet.", "mpv'da açıldı.": "In mpv geöffnet.", "mpv yüklü değil.": "mpv ist nicht installiert.", "MX Player yüklü değil.": "MX Player ist nicht installiert.",
+        "MX Player'da açıldı.": "In MX Player geöffnet.", "mpv'da açıldı.": "In mpv geöffnet.", "mpv yüklü değil.": "mpv ist nicht installiert.", "XPlayer'da açıldı.": "In XPlayer geöffnet.", "XPlayer yüklü değil.": "XPlayer ist nicht installiert.", "GoodPlayer'da açıldı.": "In GoodPlayer geöffnet.", "GoodPlayer yüklü değil.": "GoodPlayer ist nicht installiert.", "VPlayer'da açıldı.": "In VPlayer geöffnet.", "VPlayer yüklü değil.": "VPlayer ist nicht installiert.", "BSPlayer'da açıldı.": "In BSPlayer geöffnet.", "BSPlayer yüklü değil.": "BSPlayer ist nicht installiert.", "XMTV Player'da açıldı.": "In XMTV Player geöffnet.", "XMTV Player yüklü değil.": "XMTV Player ist nicht installiert.", "MX Player yüklü değil.": "MX Player ist nicht installiert.",
         "Kanal değiştirmek için MX Player'dan çıkıp bu ekrandan başka bir kanal seçin.": "Zum Kanalwechsel MX Player verlassen und hier einen anderen Kanal wählen.",
         "Play Store açıldı. MX Player Pro'yu kurun veya Motor düğmesiyle VLC'ye geçin.": "Play Store geöffnet. MX Player Pro installieren oder mit der Player-Taste zu VLC wechseln.",
         "Yerel oynatıcı kapatıldı.": "Nativer Player geschlossen.", "Yeniden başlatmak için bir kanala dokunun.": "Einen Kanal antippen, um neu zu starten.",
@@ -3446,11 +3506,24 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
       b.appendChild(g); b.appendChild(el("p", "hint", "Seçim hemen uygulanır ve hatırlanır."));
     });
   }
-  function pStyle() { var v = store("sinyal.pstyle"); return v === "classic" || v === "cine" || v === "min" ? v : "auto"; }
-  var PSTYLES = [["auto", "Otomatik (film/dizi sinema)"], ["classic", "Klasik"], ["cine", "Sinema (canlı dahil)"], ["min", "Minimal"]];
+  function rcLR() { return store("sinyal.rcaxis") === "lr"; }
+  var RCAX = [["ud", "↑ / ↓ kanal değiştirir (varsayılan)"], ["lr", "← / → kanal değiştirir"]];
+  function lPos() { return store("sinyal.lpos") === "bottom" ? "bottom" : "left"; }
+  var LPOS = [["left", "Solda (dikey liste)"], ["bottom", "Aşağıda (yatay şerit)"]];
+  function pStyle() { var v = store("sinyal.pstyle"); return v === "classic" || v === "cine" || v === "min" || v === "neon" ? v : "auto"; }
+  var PSTYLES = [["auto", "Otomatik (film/dizi sinema)"], ["classic", "Klasik"], ["cine", "Sinema (canlı dahil)"], ["min", "Minimal"], ["neon", "⚡ Neon (havalı, ışık yansımalı)"]];
+  /* Neon stil: videonun renklerini bulanıklaştırıp arkaya yansıtan "ambilight" (piksel okumaz, yalnızca çizer) */
+  var AMB = { t: 0 };
+  function ambDraw() { try { var c = $("amb"); if (c && video.readyState > 1 && !video.paused) c.getContext("2d").drawImage(video, 0, 0, c.width, c.height); } catch (e) {} }
+  function ambSync() {
+    var on = document.body.classList.contains("pneon");
+    if (on && !AMB.t) { ambDraw(); AMB.t = setInterval(ambDraw, 400); }
+    else if (!on && AMB.t) { clearInterval(AMB.t); AMB.t = 0; }
+  }
   function cineSync() {
     var ps = pStyle(), open = fsIsOpen() && !!channels[current];
     document.body.classList.toggle("pmin", open && ps === "min");
+    document.body.classList.toggle("pneon", open && ps === "neon"); ambSync();
     var on = open && (ps === "cine" || (ps === "auto" && !isLive())); document.body.classList.toggle("cine", on);
     document.body.classList.toggle("paused", on && video.paused);
     if (!on) { nxHide(); return; }
@@ -3489,12 +3562,12 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
     })(view[i], i);
     if (FSL.b < view.length) more("▼ Sonraki kanallar", function () { FSL.b = Math.min(view.length, FSL.b + 60); fsListRender(false); });
     fsListMark();
-    if (focusCur) { var cb = ul.querySelector('.fsl-row[aria-current="true"]') || ul.querySelector(".fsl-row"); if (cb) { cb.focus({ preventScroll: true }); cb.scrollIntoView({ block: "center" }); } }
+    if (focusCur) { var cb = ul.querySelector('.fsl-row[aria-current="true"]') || ul.querySelector(".fsl-row"); if (cb) { cb.focus({ preventScroll: true }); cb.scrollIntoView({ block: "center", inline: "center" }); } }
   }
   function fsListOpen() {
     if (!fsIsOpen() || !view.length || document.body.classList.contains("vodgrid")) return;
     var idx = -1; for (var i = 0; i < view.length; i++) if (view[i].id === current) { idx = i; break; } if (idx < 0) idx = 0;
-    FSL.a = Math.max(0, idx - 20); FSL.b = Math.min(view.length, idx + 100); FSL.open = true; $("fsList").hidden = false; DQ.length = 0; fsListRender(true); fsListTimer();
+    FSL.a = Math.max(0, idx - 20); FSL.b = Math.min(view.length, idx + 100); FSL.open = true; document.body.classList.toggle("lbot", lPos() === "bottom"); $("fsList").hidden = false; DQ.length = 0; fsListRender(true); fsListTimer();
   }
   $("fsLst").onclick = function () { if (FSL.open) fsListClose(); else fsListOpen(); };
   $("fslClose").onclick = fsListClose;
@@ -3547,7 +3620,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
     if (fsIsOpen()) return; miniOff(); document.body.classList.add("fsp"); video.controls = false; video.style.objectFit = ["contain", "cover", "fill"][fsFit]; $("fsAspect").textContent = ["Sığdır", "Doldur", "Uzat"][fsFit]; fsSync(); fsShow();
     if (IS_TV) setTimeout(function () { if (fsIsOpen()) $("fsPlay").focus(); }, 400);
   }
-  function fsClose() { if (!fsIsOpen()) return; fsListClose(); document.body.classList.remove("fsp"); document.body.classList.remove("cine", "paused"); nxHide(); if (document.body.classList.contains("vodgrid")) { try { video.pause(); } catch (e) {} } setTimeout(function () { var a = document.activeElement; if (a && a !== document.body && a.offsetParent !== null && !a.closest(".fsbar")) return; var t = document.querySelector(".ch[aria-current=\"true\"]") || $("fsOpen"); if (t && t.offsetParent !== null) { try { t.focus(); } catch (e) {} } }, 0); $("stage").classList.remove("fsvis"); video.controls = true; clearTimeout(fsTimer); }
+  function fsClose() { if (!fsIsOpen()) return; fsListClose(); document.body.classList.remove("fsp"); document.body.classList.remove("cine", "paused", "pneon"); ambSync(); nxHide(); if (document.body.classList.contains("vodgrid")) { try { video.pause(); } catch (e) {} } setTimeout(function () { var a = document.activeElement; if (a && a !== document.body && a.offsetParent !== null && !a.closest(".fsbar")) return; var t = document.querySelector(".ch[aria-current=\"true\"]") || $("fsOpen"); if (t && t.offsetParent !== null) { try { t.focus(); } catch (e) {} } }, 0); $("stage").classList.remove("fsvis"); video.controls = true; clearTimeout(fsTimer); }
   function fsMaybe(id, same) { var c = channels[id]; if (!c || miniOn() || extOn() || (HAS_DL && localFor(c.url))) return; if (document.body.classList.contains("vodgrid")) { fsOpen(); return; } if (IS_TV) { if (same) fsOpen(); return; } if (fsAuto()) fsOpen(); }
   $("fsOpen").onclick = fsOpen; $("fsBack").onclick = fsBackKey;
   $("fsPrev").onclick = function () { step(-1); fsShow(); }; $("fsNext").onclick = function () { step(1); fsShow(); };
@@ -3564,12 +3637,17 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
     if (FSL.open) {
       var kk = e.key; fsListTimer();
       var rows = Array.prototype.slice.call($("fsListUl").querySelectorAll("button")), ri = rows.indexOf(document.activeElement);
-      if (kk === "ArrowDown" || kk === "ArrowUp") { e.preventDefault(); e.stopImmediatePropagation(); var nx = rows[Math.max(0, Math.min(rows.length - 1, ri + (kk === "ArrowDown" ? 1 : -1)))]; if (nx) nx.focus(); return; }
-      if (kk === "ArrowRight" || kk === "ArrowLeft") { e.preventDefault(); e.stopImmediatePropagation(); fsListClose(); return; }
+      var bot = document.body.classList.contains("lbot"), nextK = bot ? "ArrowRight" : "ArrowDown", prevK = bot ? "ArrowLeft" : "ArrowUp";
+      if (kk === nextK || kk === prevK) { e.preventDefault(); e.stopImmediatePropagation(); var nx = rows[Math.max(0, Math.min(rows.length - 1, ri + (kk === nextK ? 1 : -1)))]; if (nx) { nx.focus(); try { nx.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (x) {} } return; }
+      if (kk === "ArrowRight" || kk === "ArrowLeft" || (bot && (kk === "ArrowUp" || kk === "ArrowDown"))) { e.preventDefault(); e.stopImmediatePropagation(); fsListClose(); return; }
       if (kk === "Enter" && ri >= 0) { e.preventDefault(); e.stopImmediatePropagation(); rows[ri].click(); return; }
     }
     var vis = $("stage").classList.contains("fsvis"), k = e.key, inBar = !!(e.target.closest && e.target.closest(".fsbar")), free = !vis || !inBar;
     if (k === "Enter" && !inBar) { e.preventDefault(); e.stopPropagation(); if (vis) $("fsPlay").focus(); fsShow(); return; }
+    if (free && rcLR() && isLive() && !document.body.classList.contains("vodgrid")) {
+      if (k === "ArrowLeft" || k === "ArrowRight") { e.preventDefault(); e.stopImmediatePropagation(); step(k === "ArrowRight" ? 1 : -1); fsSync(); fsShow(); return; }
+      if ((k === "ArrowUp" || k === "ArrowDown") && !$("fsLst").hidden) { e.preventDefault(); e.stopImmediatePropagation(); fsListOpen(); return; }
+    }
     if (free && (k === "ArrowUp" || k === "ArrowDown")) { e.preventDefault(); e.stopImmediatePropagation(); step(k === "ArrowDown" ? 1 : -1); fsSync(); fsShow(); return; }
     if (free && k === "ArrowLeft" && isLive() && !document.body.classList.contains("vodgrid") && !$("fsLst").hidden) { e.preventDefault(); e.stopImmediatePropagation(); fsListOpen(); return; }
     if (free && (k === "ArrowLeft" || k === "ArrowRight")) {
@@ -3754,7 +3832,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
 
   /* ---------- oynatıcıyı etkinleştir + test ---------- */
   var TEST_URLS = ["https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8", "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"];
-  function engLabel(e) { return e === "vlc" ? "VLC" : e === "exo" ? "ExoPlayer" : e === "mx" ? "MX Player" : e === "mpv" ? "mpv" : "Uygulama içi (web)"; }
+  function engLabel(e) { return e === "vlc" ? "VLC" : e === "exo" ? "ExoPlayer" : e === "mx" ? "MX Player" : e === "mpv" ? "mpv" : e === "xp" ? "XPlayer" : e === "gp" ? "GoodPlayer" : e === "vp" ? "VPlayer" : e === "bs" ? "BSPlayer" : e === "xm" ? "XMTV Player" : "Uygulama içi (web)"; }
   function runPlayerTest(idx) {
     idx = idx || 0; var url = TEST_URLS[idx], eng = engine();
     sdClose(); hideSettings(); hideHome();
@@ -3780,6 +3858,11 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
       b.appendChild(el("p", "", "Etkin oynatıcı: " + engLabel(cur)));
       var opts = [["web", "Uygulama içi (web) — her cihazda"]];
       if (nat && Native.hasExo && Native.hasExo()) opts.unshift(["exo", "ExoPlayer — HLS / DASH / HEVC / HDR"]);
+      if (nat && Native.playXm) opts.unshift(["xm", "XMTV Player" + (Native.hasXm && !Native.hasXm() ? " (kurulu değil)" : "")]);
+      if (nat && Native.playBs) opts.unshift(["bs", "BSPlayer" + (Native.hasBs && !Native.hasBs() ? " (kurulu değil)" : "")]);
+      if (nat && Native.playVp) opts.unshift(["vp", "VPlayer" + (Native.hasVp && !Native.hasVp() ? " (kurulu değil)" : "")]);
+      if (nat && Native.playGp) opts.unshift(["gp", "GoodPlayer" + (Native.hasGp && !Native.hasGp() ? " (kurulu değil)" : "")]);
+      if (nat && Native.playXp) opts.unshift(["xp", "XPlayer" + (Native.hasXp && !Native.hasXp() ? " (kurulu değil)" : "")]);
       if (nat && Native.playMpv) opts.unshift(["mpv", "mpv (mpv-android)" + (Native.hasMpv && !Native.hasMpv() ? " (kurulu değil)" : "")]);
       if (nat) { opts.unshift(["mx", "MX Player" + (window.Native && Native.hasMx && !Native.hasMx() ? " (kurulu değil)" : "")]); opts.unshift(["vlc", "VLC — Dolby / DTS / 4K (önerilen)"]); }
       sdChoices(b, opts, cur, function (v) { store("sinyal.engine", v); if (window.__engSync) window.__engSync(); });
@@ -3888,16 +3971,16 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
   }
   function dlgPick() { dlgExternal(true); }
   function dlgExternal(playAfter) {
-    var nat = !!(window.Native && Native.hasVlc), st0 = store("sinyal.engine"), sel = st0 === "vlc" || st0 === "exo" || st0 === "mx" || st0 === "mpv" || st0 === "web" ? st0 : "def";
+    var nat = !!(window.Native && Native.hasVlc), st0 = store("sinyal.engine"), sel = st0 === "vlc" || st0 === "exo" || st0 === "mx" || st0 === "mpv" || st0 === "xp" || st0 === "gp" || st0 === "vp" || st0 === "bs" || st0 === "xm" || st0 === "web" ? st0 : "def";
     sdOpen("Harici Oynatıcılar", function (b) {
-      var opts = [["def", "Varsayılan"], ["vlc", "VLC Oynatıcı"], ["exo", "ExoPlayer"], ["mx", "MX Oynatıcı"], ["mpv", "mpv"]];
+      var opts = [["def", "Varsayılan"], ["vlc", "VLC Oynatıcı"], ["exo", "ExoPlayer"], ["mx", "MX Oynatıcı"], ["mpv", "mpv"], ["xp", "XPlayer"], ["gp", "GoodPlayer"], ["vp", "VPlayer"], ["bs", "BSPlayer"], ["xm", "XMTV Player"]];
       if (st0 === "web") opts.push(["web", "Uygulama içi (web)"]);
       opts.forEach(function (o) {
         var r = document.createElement("button"); r.type = "button"; r.className = "prow2"; r.setAttribute("role", "radio"); r.setAttribute("aria-checked", String(sel === o[0]));
         var t = document.createElement("span"); t.textContent = o[1]; var cb = document.createElement("span"); cb.className = "pchk"; cb.textContent = sel === o[0] ? "✓" : "";
         r.append(t, cb);
         r.onclick = function () {
-          if (!nat && (o[0] === "vlc" || o[0] === "exo" || o[0] === "mx" || o[0] === "mpv")) { say("VLC, ExoPlayer, MX Oynatıcı ve mpv yalnızca Android uygulamasında çalışır.", "Tarayıcıda varsayılan oynatıcı kullanılır."); return; }
+          if (!nat && (o[0] === "vlc" || o[0] === "exo" || o[0] === "mx" || o[0] === "mpv" || o[0] === "xp" || o[0] === "gp" || o[0] === "vp" || o[0] === "bs" || o[0] === "xm")) { say("VLC, ExoPlayer, MX Oynatıcı, mpv, XPlayer, GoodPlayer, VPlayer, BSPlayer ve XMTV Player yalnızca Android uygulamasında çalışır.", "Tarayıcıda varsayılan oynatıcı kullanılır."); return; }
           if (o[0] === "mx" && nat && Native.hasMx && !Native.hasMx()) say("MX Oynatıcı kurulu değil.", "TAMAM'a basınca Play Store açılır.");
           sel = o[0];
           Array.prototype.forEach.call(document.querySelectorAll("#sdBody .prow2"), function (x) { var on = x.dataset.v === sel; x.setAttribute("aria-checked", String(on)); x.lastChild.textContent = on ? "\u2713" : ""; });
@@ -3973,6 +4056,10 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
       row(SPEEDS.map(function (v) { return [v, v + "×"]; }), video.playbackRate, function (v) { video.playbackRate = +v; $("speed").value = String(v); });
       sect("Oynatma stili");
       row(PSTYLES, pStyle(), function (v) { store("sinyal.pstyle", v); cineSync(); });
+      sect("Kumandada kanal değiştirme");
+      row(RCAX, rcLR() ? "lr" : "ud", function (v) { store("sinyal.rcaxis", v); });
+      sect("Kanal listesi konumu");
+      row(LPOS, lPos(), function (v) { store("sinyal.lpos", v); fsListClose(); });
       sect("Sonraki bölümü otomatik oynat");
       row([["1", "Açık"], ["0", "Kapalı"]], autoNext() ? "1" : "0", function (v) { store("sinyal.autonext", v); });
       var lv = levelsOf();
@@ -4051,7 +4138,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
     try { for (var i = 0; i < video.buffered.length; i++) if (video.buffered.start(i) <= video.currentTime && video.currentTime <= video.buffered.end(i)) buf = video.buffered.end(i) - video.currentTime; } catch (e) {}
     var kind = c.kind === "movie" ? "Film" : c.kind === "series" || c.kind === "episode" ? "Dizi" : "Canlı TV";
     add("Ad", c.name); add("Grup", c.group); add("Tür", kind);
-    add("Oynatıcı", { vlc: "VLC", exo: "ExoPlayer", mx: "MX Player", mpv: "mpv", web: hls ? "Web (hls.js)" : tsp ? "Web (mpegts.js)" : "Web (yerel)" }[eng]);
+    add("Oynatıcı", { vlc: "VLC", exo: "ExoPlayer", mx: "MX Player", mpv: "mpv", xp: "XPlayer", gp: "GoodPlayer", vp: "VPlayer", bs: "BSPlayer", xm: "XMTV Player", web: hls ? "Web (hls.js)" : tsp ? "Web (mpegts.js)" : "Web (yerel)" }[eng]);
     var u = c.url || "", ext = (u.split("?")[0].match(/\.([a-z0-9]{2,5})$/i) || [])[1];
     add("Adres", siMask(u)); add("Biçim", ext ? ext.toUpperCase() : (/\/live\//.test(u) ? "Canlı akış" : null));
     var tg = fmtTags(c).map(function (f) { return f[0]; }); add("Kalite etiketleri", tg.join(", ") || "—");
@@ -4871,6 +4958,18 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
           b.appendChild(el("p", "hint bad", "Dikkat: ön izleme sunucuya ikinci bir bağlantı açar. Hesabınız aynı anda tek bağlantıya izin veriyorsa şu an izlediğiniz yayın kesilebilir; bu durumda kapalı bırakın."));
         });
       }],
+      ["tv", "Kumanda: Kanal Değiştirme", function () {
+        sdOpen("Kumanda: Kanal Değiştirme", function (b) {
+          sdChoices(b, RCAX, rcLR() ? "lr" : "ud", function (v) { store("sinyal.rcaxis", v); });
+          b.appendChild(el("p", "hint", "Canlı yayın tam ekranken kumandanın yön tuşları. Varsayılan: ↑ / ↓ kanal değiştirir, ← kanal listesini açar. Sağ/sol modu: ← önceki, → sonraki kanal; ↑ / ↓ kanal listesini açar. Kontrol çubuğu görünürken yön tuşları düğmelerde gezinir. Web, VLC ve ExoPlayer ekranlarında geçerlidir."));
+        });
+      }],
+      ["tv", "Kanal Listesi Konumu", function () {
+        sdOpen("Kanal Listesi Konumu", function (b) {
+          sdChoices(b, LPOS, lPos(), function (v) { store("sinyal.lpos", v); fsListClose(); });
+          b.appendChild(el("p", "hint", "Canlı yayın tam ekranken açılan kanal listesinin yeri. Solda: dikey liste (varsayılan). Aşağıda: ekranın altında yatay kanal şeridi; ←/→ ile gezin, TAMAM ile aç, ↑/↓ veya Geri ile kapat. Yalnızca web oynatıcıda; VLC/Exo ekranındaki liste solda kalır."));
+        });
+      }],
       ["tv", "IPTV Oynatma Stili", function () {
         sdOpen("IPTV Oynatma Stili", function (b) {
           sdChoices(b, PSTYLES, pStyle(), function (v) { store("sinyal.pstyle", v); cineSync(); });
@@ -4956,7 +5055,7 @@ body.tv .stage { max-height: calc((100vh - 170px) / 1.2); }
     });
     names.sort(function (a, b) { return catSortMode === "n" ? (cnt[b] - cnt[a]) || a.localeCompare(b, "tr") : a.localeCompare(b, "tr"); });
     var v = [["Tümü", vis.length], ["★ Favoriler", vis.filter(function (c) { return favs[c.url]; }).length], ["🕘 Geçmiş", vis.filter(function (c) { return hist.some(function (x) { return x.url === c.url; }); }).length]];
-    var k = vis.filter(is4k).length; if (k) v.push([K4, k]);
+    var k = vis.filter(is4k).length; if (k) v.push([K4, k]); genreCounts(vis).forEach(function (x) { v.push(x); });
     return { virt: v, items: names.map(function (n) { return [n, cnt[n], st[n]]; }), total: vis.length };
   }
   /* kategori adındaki ülke/dil ön ekini ayıkla: "TR | Spor", "|TR| Haber", "[DE] Film", "EN: News" → {code, label} */

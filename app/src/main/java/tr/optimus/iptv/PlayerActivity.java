@@ -794,8 +794,9 @@ public class PlayerActivity extends Activity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
-        if (panel != null && panel.handleKey(e)) return true;
-        if (remote != null && remote.handle(e)) return true;
+        boolean ctlShown = bar != null && bar.getVisibility() == View.VISIBLE;
+        if (panel != null && panel.handleKey(e, ctlShown)) return true;
+        if (remote != null && remote.handle(e, ctlShown)) return true;
         return super.dispatchKeyEvent(e);
     }
 

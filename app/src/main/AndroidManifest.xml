@@ -11,9 +11,24 @@
         <package android:name="com.mxtech.videoplayer.pro" />
         <package android:name="com.mxtech.videoplayer.ad" />
         <package android:name="is.xyz.mpv" />
+        <package android:name="com.inshot.xplayer" />
+        <package android:name="com.hustmobile.goodplayer" />
+        <package android:name="com.bsplayer.bspandroid.free" />
+        <package android:name="com.bsplayer.bspandroid.full" />
+        <package android:name="com.videoplayer.playvideo.vplayer" />
+        <package android:name="com.appwibe.newvideoplayer" />
+        <package android:name="com.hustmobile.goodplayerpro" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:mimeType="video/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="http" android:mimeType="video/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" android:mimeType="video/*" />
         </intent>
     </queries>
 

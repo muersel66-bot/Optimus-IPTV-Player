@@ -454,3 +454,48 @@ Ayarlar > **Arka Plan Teması**: Gece (varsayılan), **Okyanus**, **Gün Batım�
 - Film/dizi (süresi olan yayın) oynatırken küçük ekranda ve normal görünümde sol üstte "⟲ 10" / "10 ⟳" düğmeleri; canlı yayında ve tam ekranda gizli (tam ekranda zaten alt çubukta var).
 - Zaten vardı: tam ekran çubuğu, çift dokunma (sol/sağ üçte bir), ←/→, J/L, kumandada ileri/geri sarma.
 - ExoPlayer ekranında ileri/geri sarma adımı 10 sn yapıldı (varsayılan 5/15 sn idi). VLC ekranında 10 sn düğmeleri zaten vardı.
+
+## v4.77 — Canlı kanal tür kategorileri
+- Canlı sekmesinde ad + grup adına göre otomatik tür kategorileri: ⚽ Spor, 📰 Haber, 🎬 Film & Dizi, 🎵 Müzik, 🧒 Çocuk, 📚 Belgesel, 🕌 Dini, 📺 Ulusal. Yalnızca kanalı olan türler görünür.
+- Hem üstteki kategori sekmelerinde hem "☰ Kategoriler" kutusunda, sayılarıyla birlikte. Bir kanal birden çok türde olabilir; sunucunun kendi grupları aynen durur.
+- Sınıflandırma anahtar kelimeyle yapılır, %100 doğru olmaz.
+
+## v4.78 — Kanal listesini aşağıda göster
+- Yeni ayar "Kanal Listesi Konumu" (Ayarlar kutucuğu + Pro ⚙ penceresi): Solda (dikey, varsayılan) veya Aşağıda (ekranın altında yatay kanal şeridi).
+- Aşağıda modunda ←/→ kanallar arasında gezer, TAMAM açar, ↑/↓ veya Geri kapatır. Fare/dokunmatikte yatay kaydırma.
+- Yalnızca web oynatıcıda; VLC/Exo ekranındaki native liste solda kalır.
+
+## v4.79 — Kumanda ile kanal değiştirme: sağ/sol
+- Yeni ayar "Kumanda: Kanal Değiştirme" (Ayarlar kutucuğu + Pro ⚙ penceresi). Varsayılan: ↑/↓ kanal değiştirir, ← kanal listesini açar.
+- Sağ/sol modu: ← önceki, → sonraki kanal; ↑/↓ kanal listesini açar. Kontrol çubuğu görünürken yön tuşları düğmelerde gezinir.
+- Web oynatıcıda ve native VLC/Exo ekranında (Remote.java, ChannelPanel.java; ayar `optimus_kv` üzerinden okunur). Java derlenmedi, cihazda denenmedi.
+
+## v4.80 — ⚡ Neon oynatıcı stili
+- "IPTV Oynatma Stili" listesine yeni seçenek: **⚡ Neon**. Tam ekranda cam efektli (blur) yüzen kontrol kartı, parlayan neon ilerleme çubuğu ve gradyan başlık.
+- Işık yansıması (ambilight): videonun renkleri bulanıklaştırılıp arkaya yansıtılır (video üstündeki siyah bantlarda görünür). Piksel okumaz, yalnızca küçük bir tuvale çizer (400 ms'de bir), bu yüzden hafiftir.
+- Canlı yayın ve film/dizide çalışır; hareket azaltma tercihi açıksa nabız animasyonu kapanır. Web oynatıcıda geçerlidir.
+
+## v4.81 — XPlayer desteği
+- Harici oynatıcı olarak **XPlayer** (InShot, `com.inshot.xplayer`) eklendi: Motor düğmesi döngüsünde, "Oynatıcı Seç" ve "Harici Oynatıcılar" pencerelerinde.
+- Yayın `ACTION_VIEW` (`video/*`, `title` ekstrası) ile XPlayer'a verilir. Kurulu değilse Play Store açılır ve bilgi mesajı gösterilir.
+- Android 11+ için manifest `<queries>` listesine paket eklendi. Java (`openInXp`, `playXp`, `hasXp`) derlenmedi, cihazda denenmedi.
+
+## v4.82 — GoodPlayer desteği
+- Harici oynatıcı olarak **GoodPlayer** (Hustmobile, `com.hustmobile.goodplayer`; Pro sürümü `com.hustmobile.goodplayerpro` da aranır) eklendi: Motor düğmesi döngüsü, "Oynatıcı Seç" ve "Harici Oynatıcılar" pencereleri.
+- Yayın `ACTION_VIEW` (`video/*`, `title`) ile verilir; kurulu değilse Play Store açılır. Java derlenmedi, cihazda denenmedi. Pro paket adı doğrulanmadı.
+
+## v4.83 — VPlayer desteği
+- Harici oynatıcı olarak **VPlayer** eklendi (Motor düğmesi, "Oynatıcı Seç", "Harici Oynatıcılar").
+- "VPlayer" adıyla birden çok uygulama olduğundan kurulu olan bilinen paketler sırayla aranır: `com.videoplayer.playvideo.vplayer`, `com.appwibe.newvideoplayer`. Hiçbiri yoksa Play Store'da "VPlayer" araması açılır.
+- Java derlenmedi, cihazda denenmedi. Başka bir VPlayer kullanıyorsanız paket adı `VP_PKGS` listesine eklenmelidir.
+
+## v4.84 — BSPlayer desteği
+- Harici oynatıcı olarak **BSPlayer** eklendi (Motor düğmesi, "Oynatıcı Seç", "Harici Oynatıcılar").
+- Paketler: `com.bsplayer.bspandroid.free` (doğrulandı) ve `com.bsplayer.bspandroid.full` (tam sürüm, doğrulanmadı). Kurulu değilse Play Store açılır.
+- Java derlenmedi, cihazda denenmedi.
+
+## v4.85 — XMTV Player desteği
+- Harici oynatıcı olarak **XMTV Player** eklendi (Motor düğmesi, "Oynatıcı Seç", "Harici Oynatıcılar").
+- XMTV Player'ın paket adı doğrulanamadığı için paket adı tahmin edilmez: videoyu açabilen uygulamalar arasından görünen adı (veya paketi) "xmtv" içeren uygulama cihazda aranır (`xmtvPkg()`). Bulunamazsa Play Store'da "XMTV Player" araması açılır.
+- Manifest `<queries>` listesine `http`/`https` + `video/*` VIEW niyetleri eklendi (Android 11+ paket görünürlüğü için).
+- Java derlenmedi, cihazda denenmedi.

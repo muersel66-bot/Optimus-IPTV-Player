@@ -254,6 +254,204 @@ public class MainActivity extends Activity {
         js("window.__mpvMissing&&window.__mpvMissing()");
     }
 
+    /** Yayını XPlayer (InShot, com.inshot.xplayer) ile açar; kurulu değilse Play Store'u açar. */
+    private void openInXp(String url, String name) {
+        try {
+            Intent it = new Intent(Intent.ACTION_VIEW);
+            it.setDataAndType(Uri.parse(url), "video/*");
+            it.setPackage("com.inshot.xplayer");
+            it.putExtra("title", name == null ? "" : name);
+            startActivity(it);
+            return;
+        } catch (ActivityNotFoundException e) {
+            // kurulu değil
+        }
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.inshot.xplayer")));
+        } catch (ActivityNotFoundException e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.inshot.xplayer")));
+            } catch (ActivityNotFoundException e2) {
+                // tarayıcı da yok
+            }
+        }
+        js("window.__xpMissing&&window.__xpMissing()");
+    }
+
+    /** Kurulu GoodPlayer paketini döndürür (ücretsiz veya Pro); yoksa null. */
+    private String goodPlayerPkg() {
+        String[] pk = {"com.hustmobile.goodplayer", "com.hustmobile.goodplayerpro"};
+        for (String p : pk) {
+            try {
+                getPackageManager().getPackageInfo(p, 0);
+                return p;
+            } catch (Exception e) {
+                // kurulu değil
+            }
+        }
+        return null;
+    }
+
+    /** Yayını GoodPlayer (Hustmobile) ile açar; kurulu değilse Play Store'u açar. */
+    private void openInGp(String url, String name) {
+        String pkg = goodPlayerPkg();
+        if (pkg != null) {
+            try {
+                Intent it = new Intent(Intent.ACTION_VIEW);
+                it.setDataAndType(Uri.parse(url), "video/*");
+                it.setPackage(pkg);
+                it.putExtra("title", name == null ? "" : name);
+                startActivity(it);
+                return;
+            } catch (ActivityNotFoundException e) {
+                // açılamadı
+            }
+        }
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.hustmobile.goodplayer")));
+        } catch (ActivityNotFoundException e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.hustmobile.goodplayer")));
+            } catch (ActivityNotFoundException e2) {
+                // tarayıcı da yok
+            }
+        }
+        js("window.__gpMissing&&window.__gpMissing()");
+    }
+
+    /**
+     * XMTV Player'ın paket adı doğrulanamadığından, videoyu açabilen uygulamalar arasından görünen adı "xmtv" içeren
+     * uygulamanın paketini bulur; yoksa null.
+     */
+    private String xmtvPkg() {
+        try {
+            Intent probe = new Intent(Intent.ACTION_VIEW);
+            probe.setDataAndType(Uri.parse("http://example.com/video.mp4"), "video/*");
+            java.util.List<android.content.pm.ResolveInfo> l = getPackageManager().queryIntentActivities(probe, 0);
+            for (android.content.pm.ResolveInfo ri : l) {
+                CharSequence lb = ri.loadLabel(getPackageManager());
+                String pk = ri.activityInfo.packageName;
+                if ((lb != null && lb.toString().toLowerCase(java.util.Locale.ROOT).contains("xmtv")) || pk.toLowerCase(java.util.Locale.ROOT).contains("xmtv")) {
+                    return pk;
+                }
+            }
+        } catch (Throwable t) {
+            // bulunamadı
+        }
+        return null;
+    }
+
+    /** Yayını XMTV Player ile açar; kurulu değilse Play Store'da "XMTV Player" araması açar. */
+    private void openInXm(String url, String name) {
+        String pkg = xmtvPkg();
+        if (pkg != null) {
+            try {
+                Intent it = new Intent(Intent.ACTION_VIEW);
+                it.setDataAndType(Uri.parse(url), "video/*");
+                it.setPackage(pkg);
+                it.putExtra("title", name == null ? "" : name);
+                startActivity(it);
+                return;
+            } catch (ActivityNotFoundException e) {
+                // açılamadı
+            }
+        }
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=XMTV%20Player&c=apps")));
+        } catch (ActivityNotFoundException e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/search?q=XMTV%20Player&c=apps")));
+            } catch (ActivityNotFoundException e2) {
+                // tarayıcı da yok
+            }
+        }
+        js("window.__xmMissing&&window.__xmMissing()");
+    }
+
+    private static final String[] BS_PKGS = {"com.bsplayer.bspandroid.free", "com.bsplayer.bspandroid.full"};
+
+    /** Kurulu BSPlayer paketini döndürür (ücretsiz veya tam sürüm); yoksa null. */
+    private String bsPlayerPkg() {
+        for (String p : BS_PKGS) {
+            try {
+                getPackageManager().getPackageInfo(p, 0);
+                return p;
+            } catch (Exception e) {
+                // kurulu değil
+            }
+        }
+        return null;
+    }
+
+    /** Yayını BSPlayer ile açar; kurulu değilse Play Store'u açar. */
+    private void openInBs(String url, String name) {
+        String pkg = bsPlayerPkg();
+        if (pkg != null) {
+            try {
+                Intent it = new Intent(Intent.ACTION_VIEW);
+                it.setDataAndType(Uri.parse(url), "video/*");
+                it.setPackage(pkg);
+                it.putExtra("title", name == null ? "" : name);
+                startActivity(it);
+                return;
+            } catch (ActivityNotFoundException e) {
+                // açılamadı
+            }
+        }
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.bsplayer.bspandroid.free")));
+        } catch (ActivityNotFoundException e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=com.bsplayer.bspandroid.free")));
+            } catch (ActivityNotFoundException e2) {
+                // tarayıcı da yok
+            }
+        }
+        js("window.__bsMissing&&window.__bsMissing()");
+    }
+
+    private static final String[] VP_PKGS = {"com.videoplayer.playvideo.vplayer", "com.appwibe.newvideoplayer"};
+
+    /** Kurulu VPlayer paketini döndürür; "VPlayer" adıyla birden çok uygulama olduğundan bilinen adaylar sırayla aranır. */
+    private String vPlayerPkg() {
+        for (String p : VP_PKGS) {
+            try {
+                getPackageManager().getPackageInfo(p, 0);
+                return p;
+            } catch (Exception e) {
+                // kurulu değil
+            }
+        }
+        return null;
+    }
+
+    /** Yayını VPlayer ile açar; kurulu değilse Play Store'da "VPlayer" araması açar. */
+    private void openInVp(String url, String name) {
+        String pkg = vPlayerPkg();
+        if (pkg != null) {
+            try {
+                Intent it = new Intent(Intent.ACTION_VIEW);
+                it.setDataAndType(Uri.parse(url), "video/*");
+                it.setPackage(pkg);
+                it.putExtra("title", name == null ? "" : name);
+                startActivity(it);
+                return;
+            } catch (ActivityNotFoundException e) {
+                // açılamadı
+            }
+        }
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=VPlayer&c=apps")));
+        } catch (ActivityNotFoundException e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/search?q=VPlayer&c=apps")));
+            } catch (ActivityNotFoundException e2) {
+                // tarayıcı da yok
+            }
+        }
+        js("window.__vpMissing&&window.__vpMissing()");
+    }
+
     private void immersive(boolean on) {
         View d = getWindow().getDecorView();
         if (on) {
@@ -792,6 +990,31 @@ public class MainActivity extends Activity {
             return installed("is.xyz.mpv");
         }
 
+        @JavascriptInterface
+        public boolean hasXm() {
+            return xmtvPkg() != null;
+        }
+
+        @JavascriptInterface
+        public boolean hasBs() {
+            return bsPlayerPkg() != null;
+        }
+
+        @JavascriptInterface
+        public boolean hasVp() {
+            return vPlayerPkg() != null;
+        }
+
+        @JavascriptInterface
+        public boolean hasGp() {
+            return goodPlayerPkg() != null;
+        }
+
+        @JavascriptInterface
+        public boolean hasXp() {
+            return installed("com.inshot.xplayer");
+        }
+
         private boolean installed(String pkg) {
             try {
                 getPackageManager().getPackageInfo(pkg, 0);
@@ -865,6 +1088,61 @@ public class MainActivity extends Activity {
                 @Override
                 public void run() {
                     openInMpv(url, name);
+                }
+            });
+        }
+
+        /** XMTV Player ile oynatır. */
+        @JavascriptInterface
+        public void playXm(final String url, final String name) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    openInXm(url, name);
+                }
+            });
+        }
+
+        /** BSPlayer ile oynatır. */
+        @JavascriptInterface
+        public void playBs(final String url, final String name) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    openInBs(url, name);
+                }
+            });
+        }
+
+        /** VPlayer ile oynatır. */
+        @JavascriptInterface
+        public void playVp(final String url, final String name) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    openInVp(url, name);
+                }
+            });
+        }
+
+        /** GoodPlayer ile oynatır. */
+        @JavascriptInterface
+        public void playGp(final String url, final String name) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    openInGp(url, name);
+                }
+            });
+        }
+
+        /** XPlayer ile oynatır. */
+        @JavascriptInterface
+        public void playXp(final String url, final String name) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    openInXp(url, name);
                 }
             });
         }

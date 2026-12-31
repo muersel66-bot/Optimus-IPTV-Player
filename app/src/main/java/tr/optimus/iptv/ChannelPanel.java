@@ -168,6 +168,11 @@ final class ChannelPanel {
 
     /** Tuş olayını işler; true = tüketildi. Oynatıcı etkinliğinin dispatchKeyEvent başında çağrılır. */
     boolean handleKey(KeyEvent e) {
+        return handleKey(e, false);
+    }
+
+    /** ctl = oynatıcının kontrol çubuğu görünüyor. Kumanda sağ/sol modunda liste yukarı/aşağı ile açılır. */
+    boolean handleKey(KeyEvent e, boolean ctl) {
         int k = e.getKeyCode();
         if (isOpen()) {
             if (k == KeyEvent.KEYCODE_BACK || k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT) {
@@ -177,7 +182,8 @@ final class ChannelPanel {
             arm();
             return false; // yukarı/aşağı/TAMAM listeye gider
         }
-        if (k == KeyEvent.KEYCODE_DPAD_LEFT && available()) {
+        boolean lr = Remote.lrMode();
+        if (available() && ((!lr && k == KeyEvent.KEYCODE_DPAD_LEFT) || (lr && !ctl && (k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN)))) {
             if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) open();
             return true;
         }

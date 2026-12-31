@@ -48,8 +48,23 @@ final class Remote {
         MainActivity.js("window.__zap&&window.__zap(" + d + ")");
     }
 
-    /** true = tuş tüketildi. */
+    /** Ayar: "Kumanda ile kanal değiştirme" = sağ/sol (web ayarı sinyal.rcaxis = lr). Yukarı/aşağı bu durumda kanal listesini açar. */
+    static boolean lrMode() {
+        try {
+            MainActivity m = MainActivity.self;
+            if (m == null) return false;
+            return "lr".equals(m.getSharedPreferences("optimus_kv", 0).getString("sinyal.rcaxis", ""));
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     boolean handle(KeyEvent e) {
+        return handle(e, false);
+    }
+
+    /** true = tuş tüketildi. ctl = kontrol çubuğu görünüyor (yön tuşları düğmelerde gezinir, kanal atlamaz). */
+    boolean handle(KeyEvent e, boolean ctl) {
         if (!ChannelPanel.available()) return false;
         int k = e.getKeyCode();
         int d = digit(k);
@@ -72,6 +87,10 @@ final class Remote {
                 say.show("Önceki kanal…");
                 MainActivity.js("window.__rc&&window.__rc('last')");
             }
+            return true;
+        }
+        if (!ctl && (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT) && lrMode()) {
+            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) zap(k == KeyEvent.KEYCODE_DPAD_RIGHT ? 1 : -1);
             return true;
         }
         return false;

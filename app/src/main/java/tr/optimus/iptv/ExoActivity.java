@@ -160,8 +160,9 @@ public class ExoActivity extends Activity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
-        if (panel != null && panel.handleKey(e)) return true;
-        if (remote != null && remote.handle(e)) return true;
+        boolean ctlShown = view != null && view.isControllerFullyVisible();
+        if (panel != null && panel.handleKey(e, ctlShown)) return true;
+        if (remote != null && remote.handle(e, ctlShown)) return true;
         if (remote != null && ChannelPanel.available() && e.getAction() == KeyEvent.ACTION_DOWN) {
             int kc = e.getKeyCode();
             boolean ctl = view != null && view.isControllerFullyVisible();
